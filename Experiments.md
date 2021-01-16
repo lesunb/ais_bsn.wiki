@@ -59,6 +59,8 @@ _Describe here how much memory and CPU all of the properties together consume_
 | P9       | 185.21±43.59  | 2.68±0.12  |
 | P10      |  61.87±14.6   | 0.88±0.09  |
 
+The table above show the Mem and CPU individual consumption of each property analyser. The data is shown as _Mean ± Standard Deviaion_.
+
 
 ### How to reproduce our results?
 
