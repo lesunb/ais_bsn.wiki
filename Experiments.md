@@ -14,7 +14,7 @@ Four properties were selected to monitor to design these tests. Any failure in t
 - P9: Whenever a sensor node has sent data, the bodyhub will eventually process low, moderate, or high data.
 - P10: Whether the bodyhub has process some data, it eventually will detect a new patient's health status.
 
-We designed four observers to monitor each property. 
+We designed four observers to monitor each property. We monitored three sensors (ECG, oximeter, and thermometer) and the CentralHub, which process the sensors' data. Properties P7 to P9 are specific to the sensor's data. The systems will then have nine runtime monitors (three properties for each sensor) plus one more monitor for P10.
 
 ### Experimental Setup
 
