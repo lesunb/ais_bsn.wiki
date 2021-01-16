@@ -4,8 +4,6 @@ In this page, we detail the UPPAAL observer automata for the corresponding prope
 *Between the sensor’s battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually persist it.* 
  (Originally, it was: Whether the sensor node has collected some data, eventually the bodyhub will persist it.)
 
-DUNNO! (Originally, it was: Whenever a sensor node has collected data, the bodyhub will eventually process it.)
-
 We applied the *Response* pattern to this requirement with the *Between* scope.
 We modified the sensor's *battery* model, the *sensornode* itself and the *bodyhub* to make the states mentioned in the requirement observable.
 The adjusted models can be found below, alongside the instantiated observer automaton:
