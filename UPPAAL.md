@@ -62,7 +62,7 @@ The adjusted models can be found below, alongside the instantiated observer auto
 ![Observer](img/UPPAAL/BSN_avail_observer.png)
 
 ## Property P4
-*Between the bodyhub's battery being ON and OFF, in response to the bodyhub PROCESSING data, the body hub will eventually DETECT if an emergency exists.*
+*Between the bodyhub's battery being ON and OFF, in response to the bodyhub PROCESSING data, the body hub will eventually DETECT if an emergency exists.* (Originally, it was: Whether the bodyhub has process some data, it eventually will detect a new patient's health status.)
 
 We applied the *Response* pattern to this requirement with the *Between* scope.
 We modified the bodyhub's *battery* model, and the *bodyhub* itself to make the states mentioned in the requirement observable.
