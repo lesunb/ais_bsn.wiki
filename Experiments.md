@@ -9,7 +9,7 @@ These experiments aim to evaluate the performance and efficiency of a set of run
 For performance, we will check how much CPU and Memory the runtime monitors use in several configurations. In comparison, for efficiency, we will show how and when the monitors catch faults that will not be seen by the user without them.
 
 Four properties were selected to monitor to design these tests. Any failure in the properties will have an impact on the system's output. They are:
-- P1: Whenever a sensor node has collected data, the bodyhub will eventually process it.
+- P1: *Between the sensor’s battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually persist it.*
 - P2: Whether the sensor node has collected some data, eventually the badyhub will persist it.
 - P3: Whenever a sensor node has sent data, the bodyhub will eventually process low, moderate, or high data.
 - P4: Whether the bodyhub has process some data, it eventually will detect a new patient's health status.
