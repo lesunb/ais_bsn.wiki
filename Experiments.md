@@ -4,7 +4,7 @@ _Describe here the goal of the performance experiments. Some help: "Our goal her
 
 The general goal -> the desing goal -> each experiment goal
 
-These experiments aim to evaluate the performance and efficiency of our implementation. The BSN or Body Sensor Network is a system used to monitor the health status through sensors attached to a patient. So, we designed two experiments for each point. The performance test will help us understand the impact of having runtime monitors running alongside the BSN. On the other hand, the efficiency test will show how worthy(trustworthy) the implementation is in catching systems faults.
+These experiments aim to evaluate the performance and efficiency of a set of runtime monitors used to analyze the BSN. The BSN or Body Sensor Network is a system used to monitor the health status through sensors attached to a patient. So, we designed two experiments for each point. The performance test will help us understand the impact of having runtime monitors running alongside the BSN. On the other hand, the efficiency test will show how worthy the implementation is in catching systems faults.
 
 For performance, we will check how much CPU and Memory the runtime monitors use in several configurations. In comparison, for efficiency, we will show how and when the monitors catch faults that will not be seen by the user without them.
 
