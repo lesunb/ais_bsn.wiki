@@ -22,6 +22,27 @@ We designed four observers to monitor each property.
 
 ̣_Describe how to obtain the results as they will be shown in the next section_
 
+Experiment 1
+
+To measure the performance, the program Stacer was used to collect data the in the following method:
+
+1) The BSN-related modules are executed for 2 minutes. To compute the BSN resource usage, we collect 5 samples (each 24 seconds) of the sum of each component's resident memory and CPU usage, and we calculate its average. The total average and standard deviation is then calculated based on 10 executions of this step.
+2) The BSN is executed along with 10 runtime property analyzers, 3 for properties P7-P9 and one for property P10, for 2 minutes. To compute the property analyzer's resource usage, we collect 5 samples (each 24 seconds) of the sum of resident memory and CPU usage related to the property analyzer, and calculate its average. The total average and standard deviation is then calculated based on 10 executions of this step.
+3) We use the numbers from 1) and 2) to measure the impact on performance.
+
+
+Experiment 2
+
+Our goal for efficiency measurement will be to stress the system with the noise injection layer and show that without the runtime monitors, the system would fail in achieving its goal but the user wouldn't be able to notice it without a thorough analysis of the system outputs (information that is normally printed in the terminal, such as emergency detected and others). For this scenario, we must collect the outputs of the system (messages that are normally printed in the terminal). To achieve this goal, we produce logs from both BSN and the property analyzer. 
+
+To verify if the properties are being properly monitored, we execute 2 possible configurations:
+1) We execute the BSN and collect its outputs in a log.
+2) We execute the BSN with its property analyzers for 30 seconds. After this time, we use a noise injector to inject mild damage (squared curve with 30% amplitude) on all the sensors being executed and the centralhub, for 30 seconds more. 
+
+We then use the logs produced from both configurations to produce a graph of events in time. Differences in these graphs should be sufficient to show that one would not perceive a failure without the property analyzer in that instant.
+
+The experiments were executed in a Intel Core I7-3520M @ 2.90GHz x 4 with 8 GB of RAM running Ubuntu 18.04.5.
+
 ### Results
 
 ̣_Describe here how much memory and CPU does the BSN consume (without monitors!!!!)_
