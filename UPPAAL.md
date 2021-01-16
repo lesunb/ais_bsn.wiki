@@ -1,7 +1,7 @@
-In this page, we detail the UPPAAL observer automata for the corresponding property of interest.  
+In this page, we detail the UPPAAL observer automata for the corresponding property of interest. We also refer to the original property that was conceived before considering the contexts unveiled by the machine learning algorithms to unveil contextual uncertainties. 
 
 ## Property P1
-*Between the sensor’s battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually persist it.*
+*Between the sensor’s battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually persist it.* (Originally, it was: Whenever a sensor node has collected data, the bodyhub will eventually process it.)
 
 We applied the *Response* pattern to this requirement with the *Between* scope.
 We modified the sensor's *battery* model, the *sensornode* itself and the *bodyhub* to make the states mentioned in the requirement observable.
