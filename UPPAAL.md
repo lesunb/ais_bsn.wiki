@@ -1,4 +1,6 @@
-## Battery Sensor
+In this page, we detail the UPPAAL observer automata for the corresponding property of interest.  
+
+## Property P1
 *Between the sensor’s battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually persist it.*
 
 We applied the *Response* pattern to this requirement with the *Between* scope.
@@ -21,7 +23,7 @@ The adjusted models can be found below, alongside the instantiated observer auto
 
 ![Observer](img/UPPAAL/BSN_battery_observer.png)
 
-## Data Sensor
+## Property P2
 *Between the sensor being READY and having SENT data, in response to COLLECTING data the sensor will assure that DATAINRANGE is reached.*
 
 We applied the *Response* pattern to this requirement with the *Between* scope.
@@ -36,7 +38,7 @@ The adjusted model of the *sensornode* can be found below, alongside the instant
 
 ![Observer](img/UPPAAL/BSN_data_observer.png)
 
-## Availability Sensor
+## Property P3
 *Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred then in response the body hub will eventually PERSIST the data.*
 
 We applied the *Response* pattern to this requirement with the *Between* scope.
@@ -59,7 +61,7 @@ The adjusted models can be found below, alongside the instantiated observer auto
 
 ![Observer](img/UPPAAL/BSN_avail_observer.png)
 
-## Battery Bodyhub
+## Property P4
 *Between the bodyhub's battery being ON and OFF, in response to the bodyhub PROCESSING data, the body hub will eventually DETECT if an emergency exists.*
 
 We applied the *Response* pattern to this requirement with the *Between* scope.
