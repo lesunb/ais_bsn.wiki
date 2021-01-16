@@ -1,0 +1,79 @@
+## Battery Sensor
+*Between the sensor’s battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually persist it.*
+
+We applied the *Response* pattern to this requirement with the *Between* scope.
+We modified the sensor's *battery* model, the *sensornode* itself and the *bodyhub* to make the states mentioned in the requirement observable.
+The adjusted models can be found below, alongside the instantiated observer automaton:
+
+**Battery**
+
+![Battery](img/UPPAAL/BSN_battery_battery.png)
+
+**Sensornode**
+
+![Sensornode](img/UPPAAL/BSN_battery_sensornode.png)
+
+**Bodyhub**
+
+![Bodyhub](img/UPPAAL/BSN_battery_bodyhub.png)
+
+**Observer**
+
+![Observer](img/UPPAAL/BSN_battery_observer.png)
+
+## Data Sensor
+*Between the sensor being READY and having SENT data, in response to COLLECTING data the sensor will assure that DATAINRANGE is reached.*
+
+We applied the *Response* pattern to this requirement with the *Between* scope.
+We used the *sensornode's* states *READY* and *SENT* to observe if the scope is open. Additionally, we encoded a sanity check of the data into states such that we can observe them with our approach.
+The adjusted model of the *sensornode* can be found below, alongside the instantiated observer automaton:
+
+**Sensornode**
+
+![Sensornode](img/UPPAAL/BSN_data_sensornode.png)
+
+**Observer**
+
+![Observer](img/UPPAAL/BSN_data_observer.png)
+
+## Availability Sensor
+*Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred then in response the body hub will eventually PERSIST the data.*
+
+We applied the *Response* pattern to this requirement with the *Between* scope.
+We made a very simple sketch as an automaton to model the sensor's availability. Additionally, we used the *bodyhub* and the *sensornode* models respectively.
+The adjusted models can be found below, alongside the instantiated observer automaton:
+
+**Sensor's Availability**
+
+![Availability](img/UPPAAL/BSN_avail_availability.png)
+
+**Sensornode**
+
+![Sensornode](img/UPPAAL/BSN_avail_sensornode.png)
+
+**Bodyhub**
+
+![Bodyhub](img/UPPAAL/BSN_avail_bodyhub.png)
+
+**Observer**
+
+![Observer](img/UPPAAL/BSN_avail_observer.png)
+
+## Battery Bodyhub
+*Between the bodyhub's battery being ON and OFF, in response to the bodyhub PROCESSING data, the body hub will eventually DETECT if an emergency exists.*
+
+We applied the *Response* pattern to this requirement with the *Between* scope.
+We modified the bodyhub's *battery* model, and the *bodyhub* itself to make the states mentioned in the requirement observable.
+The adjusted models can be found below, alongside the instantiated observer automaton:
+
+**Battery**
+
+![Battery](img/UPPAAL/BSN_battery_battery.png)
+
+**Bodyhub**
+
+![Bodyhub](img/UPPAAL/BSN_hub_bodyhub.png)
+
+**Observer**
+
+![Observer](img/UPPAAL/BSN_hub_observer.png)
