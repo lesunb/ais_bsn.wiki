@@ -47,7 +47,7 @@ The experiments were executed in an Intel Core I7-3520M @ 2.90GHz x 4 with 8 GB 
 
 Experiment 1
 
-- Average memory usage of standalone BSN (MB): 549.45 ± 0.47
+- Average memory usage of standalone BSN (MB): 549.45 ± 0.49
 - Average CPU usage of standalone BSN (%): 20.15 ± 1.51
 
 
