@@ -41,14 +41,14 @@ To verify if the properties are being properly monitored, we execute 2 possible 
 
 We then use the logs produced from both configurations to produce a graph of events in time. Differences in these graphs should be sufficient to show that one would not perceive a failure without the property analyzer in that instant.
 
-The experiments were executed in a Intel Core I7-3520M @ 2.90GHz x 4 with 8 GB of RAM running Ubuntu 18.04.5.
+The experiments were executed in an Intel Core I7-3520M @ 2.90GHz x 4 with 8 GB of RAM running Ubuntu 18.04.5.
 
 ### Results
 
 Experiment 1
 
-Average memory usage of standalone BSN (MB): 549.45 ± 0.47
-Average CPU usage of standalone BSN (%): 20.15 ± 1.51
+- Average memory usage of standalone BSN (MB): 549.45 ± 0.47
+- Average CPU usage of standalone BSN (%): 20.15 ± 1.51
 
 
 | Property |    Mem (MB)   |   CPU (%)  |
