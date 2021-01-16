@@ -24,7 +24,7 @@ The adjusted models can be found below, alongside the instantiated observer auto
 ![Observer](img/UPPAAL/BSN_battery_observer.png)
 
 ## Property P2
-*Between the sensor being READY and having SENT data, in response to COLLECTING data the sensor will assure that DATAINRANGE is reached.*
+*Between the sensor being READY and having SENT data, in response to COLLECTING data the sensor will assure that DATAINRANGE is reached.* 
 
 We applied the *Response* pattern to this requirement with the *Between* scope.
 We used the *sensornode's* states *READY* and *SENT* to observe if the scope is open. Additionally, we encoded a sanity check of the data into states such that we can observe them with our approach.
