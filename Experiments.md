@@ -9,12 +9,12 @@ These experiments aim to evaluate the performance and efficiency of a set of run
 For performance, we will check how much CPU and Memory the runtime monitors use in several configurations. In comparison, for efficiency, we will show how and when the monitors catch faults that will not be seen by the user without them.
 
 Four properties were selected to monitor to design these tests. Any failure in the properties will have an impact on the system's output. They are:
-- P1: *Between the sensor’s battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually persist it.*
-- P2: *Between the sensor being READY and having SENT data, in response to COLLECTING data the sensor will assure that DATAINRANGE is reached.*
-- P3: *Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred then in response the body hub will eventually PERSIST the data.*
-- P4: *Between the bodyhub's battery being ON and OFF, in response to the bodyhub PROCESSING data, the body hub will eventually DETECT if an emergency exists.*
+- P1: *Between the sensor’s battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually process it.*
+- P2: *Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred then in response the body hub will eventually PERSIST the data.*
+- P3: *Between the sensor being READY and having SENT data, in response to COLLECTING data the sensor will assure that DATAINRANGE is reached.*
+- P4: *Between the bodyhub's battery being ON and OFF, in response to the bodyhub PROCESSING data, the body hub will eventually DETECT a new patient health status.*
 
-We designed four observers to monitor each property. We monitored three sensors (ECG, oximeter, and thermometer) and the CentralHub, which process the sensors' data. Properties P7 to P9 are specific to the sensor's data. The systems will then have nine runtime monitors (three properties monitors for each sensor) plus one more monitor for P10.
+We designed four observers to monitor each property. We monitored three sensors (ECG, oximeter, and thermometer) and the CentralHub, which process the sensors' data. Properties P1 to P3 are specific to the sensor's data. The systems will then have nine runtime monitors (three properties monitors for each sensor) plus one more monitor for P4.
 
 ### Experimental Setup
 
@@ -27,7 +27,7 @@ Experiment 1
 To measure the performance, the program Stacer was used to collect data the in the following method:
 
 1) The BSN-related modules are executed for 2 minutes. To compute the BSN resource usage, we collect 5 samples (each 24 seconds) of the sum of each component's resident memory and CPU usage, and we calculate its average. The total average and standard deviation is then calculated based on 10 executions of this step.
-2) The BSN is executed along with 10 runtime property analyzers, 3 for properties P7-P9 and one for property P10, for 2 minutes. To compute the property analyzer's resource usage, we collect 5 samples (each 24 seconds) of the sum of resident memory and CPU usage related to the property analyzer, and calculate its average. The total average and standard deviation is then calculated based on 10 executions of this step.
+2) The BSN is executed along with 10 runtime property analyzers, 3 for properties P1-P3 and one for property P4, for 2 minutes. To compute the property analyzer's resource usage, we collect 5 samples (each 24 seconds) of the sum of resident memory and CPU usage related to the property analyzer, and calculate its average. The total average and standard deviation is then calculated based on 10 executions of this step.
 3) We use the numbers from 1) and 2) to measure the impact on performance.
 
 
@@ -47,16 +47,16 @@ The experiments were executed in an Intel Core I7-3520M @ 2.90GHz x 4 with 8 GB 
 
 Experiment 1
 
-- Average memory usage of standalone BSN (MB): 549.45 ± 0.49
-- Average CPU usage of standalone BSN (%): 20.15 ± 1.51
+- Average memory usage of BSN without the runtime analysers: 549.45 ± 0.49 (MB)
+- Average CPU usage of standalone BSN without the runtime analysers: 20.15 ± 1.51 (%)
 
 
 | Property |    Mem (MB)   |   CPU (%)  |
 |:--------:|:-------------:|:----------:|
-| P7       | 224.47±43.66  | 2.83±0.29  |
-| P8       | 211.33±14.54  | 2.76±0.1   |
-| P9       | 185.21±43.59  | 2.68±0.12  |
-| P10      |  61.87±14.6   | 0.88±0.09  |
+| P1       | 224.47±43.66  | 2.83±0.29  |
+| P2       | 211.33±14.54  | 2.76±0.1   |
+| P3       | 185.21±43.59  | 2.68±0.12  |
+| P4      |  61.87±14.6   | 0.88±0.09  |
 
 The table above show the Mem and CPU individual consumption of each property analyser. The data is shown as _Mean ± Standard Deviaion_.
 
