@@ -45,11 +45,10 @@ The experiments were executed in a Intel Core I7-3520M @ 2.90GHz x 4 with 8 GB o
 
 ### Results
 
-̣_Describe here how much memory and CPU does the BSN consume (without monitors!!!!)_
+Experiment 1
 
-_Describe here how much memory and CPU each property consume, it can be the table from the .xls_
-
-_Describe here how much memory and CPU all of the properties together consume_
+Average memory usage of standalone BSN (MB): 549.45 ± 0.47
+Average CPU usage of standalone BSN (%): 20.15 ± 1.51
 
 
 | Property |    Mem (MB)   |   CPU (%)  |
