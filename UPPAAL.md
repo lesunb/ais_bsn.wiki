@@ -39,7 +39,7 @@ The adjusted model of the *sensornode* can be found below, alongside the instant
 ![Observer](img/UPPAAL/BSN_data_observer.png)
 
 ## Property P3
-*Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred then in response the body hub will eventually PERSIST the data.*
+*Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred then in response the body hub will eventually PERSIST the data.* (Originally, it was: Whenever a sensor node has sent data, the bodyhub will eventually process low, moderate, or high data.)
 
 We applied the *Response* pattern to this requirement with the *Between* scope.
 We made a very simple sketch as an automaton to model the sensor's availability. Additionally, we used the *bodyhub* and the *sensornode* models respectively.
