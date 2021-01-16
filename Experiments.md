@@ -51,6 +51,12 @@ _Describe here how much memory and CPU each property consume, it can be the tabl
 
 _Describe here how much memory and CPU all of the properties together consume_
 
+| Property |    Mem (MB)   |   CPU (%)  |
+| P7       | 224.47+-43.66 | 2.83+-0.29 |
+| P8       | 211.33+-14.54 | 2.76+-0.1  |
+| P9       | 185.21+-43.59 | 2.68+-0.12 |
+| P10      |  61.87+-14.6  | 0.88+-0.09 |
+
 ### How to reproduce our results?
 
 _Step by step on how to execute the bsn or point to the readme and discuss it here._
