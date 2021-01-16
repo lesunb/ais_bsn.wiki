@@ -12,7 +12,7 @@ Four properties were selected to monitor to design these tests. Any failure in t
 - P1: *Between the sensor’s battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually persist it.*
 - P2: *Between the sensor being READY and having SENT data, in response to COLLECTING data the sensor will assure that DATAINRANGE is reached.*
 - P3: *Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred then in response the body hub will eventually PERSIST the data.*
-- P4: Whether the bodyhub has process some data, it eventually will detect a new patient's health status.
+- P4: *Between the bodyhub's battery being ON and OFF, in response to the bodyhub PROCESSING data, the body hub will eventually DETECT if an emergency exists.*
 
 We designed four observers to monitor each property. We monitored three sensors (ECG, oximeter, and thermometer) and the CentralHub, which process the sensors' data. Properties P7 to P9 are specific to the sensor's data. The systems will then have nine runtime monitors (three properties monitors for each sensor) plus one more monitor for P10.
 
