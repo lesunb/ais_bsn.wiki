@@ -25,22 +25,7 @@ The adjusted models can be found below, alongside the instantiated observer auto
 ![Observer](img/UPPAAL/BSN_battery_observer.png)
 
 ## Property P2
-*Between the sensor being READY and having SENT data, in response to COLLECTING data the sensor will assure that DATAINRANGE is reached.* (Originally, it was: Whenever a sensor node has sent data, the bodyhub will eventually process low, moderate, or high data.)
-
-We applied the *Response* pattern to this requirement with the *Between* scope.
-We used the *sensornode's* states *READY* and *SENT* to observe if the scope is open. Additionally, we encoded a sanity check of the data into states such that we can observe them with our approach.
-The adjusted model of the *sensornode* can be found below, alongside the instantiated observer automaton:
-
-**Sensornode**
-
-![Sensornode](img/UPPAAL/BSN_data_sensornode.png)
-
-**Observer**
-
-![Observer](img/UPPAAL/BSN_data_observer.png)
-
-## Property P3
-*Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred then in response the body hub will eventually PERSIST the data.* (Originally, it was: 
+*Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred then in response the body hub will eventually PERSIST the data.* (Originally, it was: Whether the sensor node has collected some data, eventually the bodyhub will persist it.)
 
 We applied the *Response* pattern to this requirement with the *Between* scope.
 We made a very simple sketch as an automaton to model the sensor's availability. Additionally, we used the *bodyhub* and the *sensornode* models respectively.
@@ -61,6 +46,21 @@ The adjusted models can be found below, alongside the instantiated observer auto
 **Observer**
 
 ![Observer](img/UPPAAL/BSN_avail_observer.png)
+
+## Property P3
+*Between the sensor being READY and having SENT data, in response to COLLECTING data the sensor will assure that DATAINRANGE is reached.* (Originally, it was: Whenever a sensor node has sent data, the bodyhub will eventually process low, moderate, or high data.)
+
+We applied the *Response* pattern to this requirement with the *Between* scope.
+We used the *sensornode's* states *READY* and *SENT* to observe if the scope is open. Additionally, we encoded a sanity check of the data into states such that we can observe them with our approach.
+The adjusted model of the *sensornode* can be found below, alongside the instantiated observer automaton:
+
+**Sensornode**
+
+![Sensornode](img/UPPAAL/BSN_data_sensornode.png)
+
+**Observer**
+
+![Observer](img/UPPAAL/BSN_data_observer.png)
 
 ## Property P4
 *Between the bodyhub's battery being ON and OFF, in response to the bodyhub PROCESSING data, the body hub will eventually DETECT a new patient health status.* (Originally, it was: Whether the bodyhub has process some data, it eventually will detect a new patient's health status.)
