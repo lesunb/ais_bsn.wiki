@@ -45,7 +45,7 @@ Our goal for efficiency measurement will be to stress the system with the noise 
 
 To verify if the properties are being properly monitored, we execute two possible configurations:
 1) We execute the BSN and collect its outputs in a log.
-2) We execute the BSN with its property analyzers for 30 seconds. We use a noise injector to inject mild damage (squared curve with 30% amplitude) with all executing sensors and the bodyhub for 30 seconds more.
+2) We execute the BSN with its property analyzers for 30 seconds. We use a noise injector to inject mild damage (squared curve with 30% amplitude) on all executing sensors and the bodyhub for 30 seconds more.
 
 We then use the logs produced from both configurations to produce a graph of events in time. Differences in these graphs should be sufficient to show that one would not perceive a failure without the property analyzer in that instant.
 
@@ -69,4 +69,8 @@ The table above show the Mem and CPU individual consumption of each property ana
 
 ### How to reproduce our results?
 
-_Step by step on how to execute the bsn or point to the readme and discuss it here._
+We have created bash scripts for the reproduction of Experiment 2. 
+To execute these scripts, just go to the base folder of this experiment and run: ``` bash exp2_pX.sh``` (Where the X value after the p ranges for 1 to 4, according to the property being monitored.)
+Example (for property 1):
+``` bash exp2_p1.sh```
+
