@@ -1,20 +1,15 @@
 ## Experiments
 
-_Describe here the goal of the performance experiments. Some help: "Our goal here is to understand the impact of executing the runtime monitors alongside the BSN."_
+The cost of monitoring the system goals fulfillment must be paid by the system immunity. Therefore, we designed experiments that account for the performance of the implemented runtime monitors (Experiment 1) and the efficiency of such monitors (Experiment 2). Our experiments are run on top of the BSN ([Body Sensor Network]()), a system used to monitor the health status through sensors attached to a patient. Following the design process discussed in our paper, we have implemented the augmented observer's automata in the BSN [link to the code!!]() representing four properties that must be constantly satisfied to fulfill the system goals:
 
-The general goal -> the desing goal -> each experiment goal
+- G4: *Between the sensor’s battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually process it.*
+- G2: *Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred then in response the body hub will eventually PERSIST the data.*
+- G3: *Between the sensor being READY and having SENT data, in response to COLLECTING data the sensor will assure that DATAINRANGE is reached.*
+- T2.2: *Between the bodyhub's battery being ON and OFF, in response to the bodyhub PROCESSING data, the body hub will eventually DETECT a new patient health status.*
 
-These experiments aim to evaluate the performance and efficiency of a set of runtime monitors used to analyze the BSN. The BSN or Body Sensor Network is a system used to monitor the health status through sensors attached to a patient. So, we designed two experiments for each point. The performance test will help us understand the impact of having runtime monitors running alongside the BSN. On the other hand, the efficiency test will show how worthy the implementation is in catching systems faults.
+̣_The properties IDs are defined w.r.t the goals/tasks from the goal model_
 
-For performance, we will check how much CPU and Memory the runtime monitors use in several configurations. In comparison, for efficiency, we will show how and when the monitors catch faults that will not be seen by the user without them.
-
-Four properties were selected to monitor to design these tests. Any failure in the properties will have an impact on the system's output. They are:
-- P1: *Between the sensor’s battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually process it.*
-- P2: *Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred then in response the body hub will eventually PERSIST the data.*
-- P3: *Between the sensor being READY and having SENT data, in response to COLLECTING data the sensor will assure that DATAINRANGE is reached.*
-- P4: *Between the bodyhub's battery being ON and OFF, in response to the bodyhub PROCESSING data, the body hub will eventually DETECT a new patient health status.*
-
-We designed four observers to monitor each property. We monitored three sensors (ECG, oximeter, and thermometer) and the CentralHub, which process the sensors' data. Properties P1 to P3 are specific to the sensor's data. The systems will then have nine runtime monitors (three properties monitors for each sensor) plus one more monitor for P4.
+With the designed four observers to monitor each property, we have monitored three sensors (ECG, Oximeter, and Thermometer) and the Body Hub, which aggregates the sensors' data. Properties G2, G3 and G4 are specific to the sensor's data. The systems will then have nine runtime monitors (three properties monitors for each sensor) plus one more monitor for T2.2. Totaling in 10 runtime monitors.
 
 ### Experimental Setup
 
@@ -22,9 +17,13 @@ We designed four observers to monitor each property. We monitored three sensors 
 
 ̣_Describe how to obtain the results as they will be shown in the next section_
 
+For performance, we will check how much CPU and Memory the runtime monitors use in several configurations. In comparison, for efficiency, we will show how and when the monitors catch faults that will not be seen by the user without them.
+
+̣_This is not good. Please write an appropriate introduction to this section._
+
 Experiment 1
 
-To measure the performance, the program Stacer was used to collect data the in the following method:
+To measure the performance, the program Stacer was used to collect data in the following method:
 
 1) The BSN-related modules are executed for 2 minutes. To compute the BSN resource usage, we collect 5 samples (each 24 seconds) of the sum of each component's resident memory and CPU usage, and we calculate its average. The total average and standard deviation is then calculated based on 10 executions of this step.
 2) The BSN is executed along with 10 runtime property analyzers, 3 for properties P1-P3 and one for property P4, for 2 minutes. To compute the property analyzer's resource usage, we collect 5 samples (each 24 seconds) of the sum of resident memory and CPU usage related to the property analyzer, and calculate its average. The total average and standard deviation is then calculated based on 10 executions of this step.
@@ -37,7 +36,7 @@ Our goal for efficiency measurement will be to stress the system with the noise 
 
 To verify if the properties are being properly monitored, we execute 2 possible configurations:
 1) We execute the BSN and collect its outputs in a log.
-2) We execute the BSN with its property analyzers for 30 seconds. After this time, we use a noise injector to inject mild damage (squared curve with 30% amplitude) on all the sensors being executed and the centralhub, for 30 seconds more. 
+2) We execute the BSN with its property analyzers for 30 seconds. After this time, we use a noise injector to inject mild damage (squared curve with 30% amplitude) on all the sensors being executed and the bodyhub, for 30 seconds more. 
 
 We then use the logs produced from both configurations to produce a graph of events in time. Differences in these graphs should be sufficient to show that one would not perceive a failure without the property analyzer in that instant.
 
@@ -47,18 +46,18 @@ The experiments were executed in an Intel Core I7-3520M @ 2.90GHz x 4 with 8 GB 
 
 Experiment 1
 
-- Average memory usage of BSN without the runtime analysers: 549.45 ± 0.49 (MB)
-- Average CPU usage of standalone BSN without the runtime analysers: 20.15 ± 1.51 (%)
+- Average memory usage of BSN without the runtime analyzer: 549.45 ± 0.49 (MB)
+- Average CPU usage of standalone BSN without the runtime analyzer: 20.15 ± 1.51 (%)
 
 
 | Property |    Mem (MB)   |   CPU (%)  |
 |:--------:|:-------------:|:----------:|
-| P1       | 224.47±43.66  | 2.83±0.29  |
-| P2       | 211.33±14.54  | 2.76±0.1   |
-| P3       | 185.21±43.59  | 2.68±0.12  |
-| P4      |  61.87±14.6   | 0.88±0.09  |
+| G4       | 224.47±43.66  | 2.83±0.29  |
+| G2       | 211.33±14.54  | 2.76±0.1   |
+| G3       | 185.21±43.59  | 2.68±0.12  |
+| T2.2      |  61.87±14.6   | 0.88±0.09  |
 
-The table above show the Mem and CPU individual consumption of each property analyser. The data is shown as _Mean ± Standard Deviaion_.
+The table above show the Mem and CPU individual consumption of each property analyzer. The data is shown as _Mean ± Standard Deviaion_.
 
 
 ### How to reproduce our results?
