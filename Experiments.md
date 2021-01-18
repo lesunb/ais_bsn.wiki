@@ -70,7 +70,9 @@ The table above show the Mem and CPU individual consumption of each property ana
 ### How to reproduce our results?
 
 We have created bash scripts for the reproduction of Experiment 2. 
+
 To execute these scripts, just go to the base folder of this experiment and run: ``` bash exp2_pX.sh``` (Where the X value after the p ranges from 1 to 4, according to the property being monitored.)
+
 Example (for property 1):
 ``` bash exp2_p1.sh```
 
