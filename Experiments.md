@@ -35,8 +35,8 @@ Experiment 2
 Our goal for efficiency measurement will be to stress the system with the noise injection layer and show that without the runtime monitors, the system would fail in achieving its goal but the user wouldn't be able to notice it without a thorough analysis of the system outputs (information that is normally printed in the terminal, such as emergency detected and others). For this scenario, we must collect the outputs of the system (messages that are normally printed in the terminal). To achieve this goal, we produce logs from both BSN and the property analyzer. 
 
 To verify if the properties are being properly monitored, we execute 2 possible configurations:
-1) We execute the BSN and collect its outputs in a log.
-2) We execute the BSN with its property analyzers for 30 seconds. After this time, we use a noise injector to inject mild damage (squared curve with 30% amplitude) on all the sensors being executed and the bodyhub, for 30 seconds more. 
+1) We execute the BSN without any noise injector component during 2 minutes and collect its outputs in a log.
+2) We execute the BSN with its property analyzers for 30 seconds. After this time, we use a noise injector to inject mild damage (squared curve with 30% amplitude) on all the sensors being executed and the bodyhub, for 90 seconds more, totaling 2 minutes of execution. 
 
 We then use the logs produced from both configurations to produce a graph of events in time. Differences in these graphs should be sufficient to show that one would not perceive a failure without the property analyzer in that instant.
 
@@ -62,4 +62,8 @@ The table above show the Mem and CPU individual consumption of each property ana
 
 ### How to reproduce our results?
 
-_Step by step on how to execute the bsn or point to the readme and discuss it here._
+We have created bash scripts for the reproduction of Experiment 2. 
+To execute these scripts, just go to the base folder of this experiment and run: ``` bash exp2_pX.sh``` (Where the X value after the p ranges for 1 to 4, according to the property being monitored.)
+Example (for property 1):
+``` bash exp2_p1.sh```
+
