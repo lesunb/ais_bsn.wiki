@@ -41,7 +41,7 @@ For performance measurement, the program Stacer collect data in the following me
 
 Experiment 2
 
-Our goal for efficiency measurement will be to stress the system with the noise injection layer and show that the system would fail to achieve its goal without the runtime monitors. However, the user would not notice it without a thorough analysis of the system outputs (information usually printed in the terminal, such as emergency detected and others). For this scenario, we must collect the system's outputs). To achieve this goal, we produce logs from both BSN and the property analyzer. 
+Our goal for efficiency measurement will be to stress the system with the noise injection layer and show that it would fail to achieve its goal without the runtime monitors. However, the user would not notice it without a thorough analysis of the system outputs (information usually printed in the terminal, such as emergency detected and others). For this scenario, we must collect the system's outputs). To achieve this goal, we produce logs from both BSN and the property analyzer. 
 
 To verify if the properties are being properly monitored, we execute two possible configurations:
 1) We execute the BSN and collect its outputs in a log.
