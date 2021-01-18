@@ -1,47 +1,35 @@
 ## Experiments
 
-The system immunity must pay the cost of monitoring the system goals fulfillment. Therefore, we designed experiments that account for the performance of the implemented runtime monitors (Experiment 1) and such monitors' efficiency (Experiment 2). Our experiments run on top of the BSN ([Body Sensor Network]()), a system used to monitor the health status through sensors attached to a patient. Following the design process discussed in our paper, we have implemented the augmented observer's automata in the BSN [link to the code!](https://github.com/lesunb/ais_bsn/) representing four properties that must be satisfied continuously to fulfill the system goals:
+The system immunity must pay the cost of monitoring the system goals fulfillment. Therefore, we designed experiments that account for the performance of the implemented runtime monitors (Experiment 1) and such monitors' efficiency (Experiment 2). Our experiments run on top of the BSN ([Body Sensor Network](https://github.com/lesunb/ais_bsn/)), a system used to monitor the health status through sensors attached to a patient. Following the design process discussed in our paper, we have implemented the augmented observer's automata in the BSN representing four properties that must be satisfied continuously to fulfill the system goals:
 
 - P1: *Between the sensor's battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually process it.*
 - P2: *Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred, then in response, the body hub will eventually PERSIST the data.*
 - P3: *Between the sensor being READY and having SENT data, in response to COLLECTING data, the sensor will assure that DATAINRANGE is reached.*
 - P4: *Between the bodyhub's battery being ON and OFF, in response to the bodyhub PROCESSING data, the body hub will eventually DETECT a new patient health status.*
 
-̣_The properties IDs are defined w.r.t the goals/tasks from the goal model_
-
 With the designed four observers to monitor each property, we have monitored three sensors (ECG, Oximeter, and Thermometer) and the Body Hub, which aggregates the sensors' data. Properties P1, P2, and P3 are specific to the sensor's data. The systems will then have nine runtime monitors (three properties monitors for each sensor) plus one more monitor for P4. They are totaling ten runtime monitors.
 
 ### Experimental Setup
 
-̣_Describe here the experiments. Present the tools used, computer specifications, how the bsn was configured (first what is common between scenarios then how the bsn is configured for each of the scenarios)_
-
-These experiments aim to evaluate the performance and efficiency of a set of runtime monitors used to analyze the BSN. The performance test will help us understand the impact of having runtime monitors running alongside the BSN. On the other hand, the efficiency test will show how worthy the implementation is in catching systems faults.
-
-For performance, we will check how much CPU and Memory the runtime monitors use in several configurations. In comparison, for efficiency, we will show how and when the monitors catch faults that will not be seen by the user without them.
-
-The experiments were executed in an Intel Core I7-3520M @ 2.90GHz x 4 with 8 GB of RAM running Ubuntu 18.04.5.
-We used some tools to help us to run the test. They are:
-- (ROS)[https://www.ros.org/] is the framework used.
-- (Stacer)[https://github.com/oguzhaninan/Stacer] to capture CPU and memory consumption.
-
-̣_Describe how to obtain the results as they will be shown in the next section_
-
-To run our experiments, first, we have to set up the environment by installing ROS and downloading the source code as described in our ReadMe. We have several scripts to run each designed test, so follow the instructions in the later section.
-
-̣_This is not good. Please write an appropriate introduction to this section._
+These experiments aim to evaluate the performance and efficiency of a set of runtime monitors used to analyze the BSN. The performance tests shed light on the impact of runtime monitoring applied to the BSN and the efficiency tests validate the importance of our augmented observers in a safety-critical system as the BSN.
 
 Experiment 1
 
-For performance measurement, the program Stacer collect data in the following method:
+_ I did not understand this experiment. I reformulated it in two phases. Please describe both by discussing the goal of each phase (what is expected as an outcome from the phase) and how it was configured (do you need to change anything in the .launch file?) and executed. e.g. In phase one, we executed the three sensors (with default configuration) and the bodyhub. Here, we collected resident memory consumption and CPU usage for each process during 2 minutes of execution. The resident memory is provided in MiB, so we converted it to MB. _
 
-1) The BSN-related modules are executed for 2 minutes. To compute the BSN resource usage, we collect five samples (every 24 seconds) of the sum of each component's resident memory and CPU usage, and we calculate its average. The total average and standard deviation are then calculated based on ten executions of this step.
+We used (Stacer)[https://github.com/oguzhaninan/Stacer] to collect data for performance measurement, in two phases:
+
+1) The BSN-related modules _(Which modules?)_ are executed for 2 minutes. 
+To compute the BSN resource usage, we collect five samples (every 24 seconds) of the sum of each component's resident memory and CPU usage, and we calculate its average. The total average and standard deviation are then calculated based on ten executions of this step. _This line is very confusing.._
+
 2) The BSN is executed along with ten runtime property analyzers, 3 for properties P1-P3 and one for property P4, for 2 minutes. To compute the property analyzer's resource usage, we collect five samples (every 24 seconds) of the sum of resident memory and CPU usage related to the property analyzer and calculate its average. The total average and standard deviation are then calculated based on ten executions of this step.
-3) We use the numbers from 1) and 2) to measure the impact on performance.
+
+3) ~We use the numbers from 1) and 2) to measure the impact on performance.~ _It happens that we are not executing our experiments in a dedicated machine. Concurrent programs, OS configurations, and others might affect our results. This is why we compute the performance of the BSN, then we compute the performance of the properties separate and finally present the performance of each monitor in a percentage (w.r.t the BSN as a system), please discuss this a bit in this phase 3, or in a post-experiment analysis phase._
 
 
 Experiment 2
 
-Our goal for efficiency measurement will be to stress the system with the noise injection layer and show that it would fail to achieve its goal without the runtime monitors. However, the user would not notice it without a thorough analysis of the system outputs (information usually printed in the terminal, such as emergency detected and others). For this scenario, we must collect the system's outputs). To achieve this goal, we produce logs from both BSN and the property analyzer. 
+Our goal for efficiency measurement is to stress the system with the noise injection layer and show that it would fail to achieve its goal without the runtime monitors. However, the user would not notice it without a thorough analysis of the system outputs (information usually printed in the terminal, such as emergency detected and others). For this scenario, we must collect the system's outputs. To achieve this goal, we produce logs from both BSN and the property analyzer. 
 
 To verify if the properties are being properly monitored, we execute two possible configurations:
 1) We execute the BSN and collect its outputs in a log.
@@ -50,6 +38,8 @@ To verify if the properties are being properly monitored, we execute two possibl
 We then use the logs produced from both configurations to produce a graph of events in time. Differences in these graphs should be sufficient to show that one would not perceive a failure without the property analyzer in that instant.
 
 ### Results
+
+The experiments were executed in an Intel Core I7-3520M @ 2.90GHz x 4 with 8 GB of RAM running Ubuntu 18.04.5.
 
 Experiment 1
 
