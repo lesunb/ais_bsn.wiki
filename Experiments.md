@@ -73,4 +73,8 @@ We have created bash scripts for the reproduction of Experiment 2.
 To execute these scripts, just go to the base folder of this experiment and run: ``` bash exp2_pX.sh``` (Where the X value after the p ranges for 1 to 4, according to the property being monitored.)
 Example (for property 1):
 ``` bash exp2_p1.sh```
+The base folder for the log files should be available on src/diagnostics/logs/
+The logs from the execution of step 2.1 will be available in /sensors/noiseless and /centralhub/noiseless
+The logs from the execution of step 2.2 will be available in /sensors/ /centralhub/ and /observer
+
 
