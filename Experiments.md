@@ -1,23 +1,31 @@
 ## Experiments
 
-The cost of monitoring the system goals fulfillment must be paid by the system immunity. Therefore, we designed experiments that account for the performance of the implemented runtime monitors (Experiment 1) and the efficiency of such monitors (Experiment 2). Our experiments are run on top of the BSN ([Body Sensor Network]()), a system used to monitor the health status through sensors attached to a patient. Following the design process discussed in our paper, we have implemented the augmented observer's automata in the BSN [link to the code!!]() representing four properties that must be constantly satisfied to fulfill the system goals:
+The system immunity must pay the cost of monitoring the system goals fulfillment. Therefore, we designed experiments that account for the performance of the implemented runtime monitors (Experiment 1) and such monitors' efficiency (Experiment 2). Our experiments run on top of the BSN ([Body Sensor Network]()), a system used to monitor the health status through sensors attached to a patient. Following the design process discussed in our paper, we have implemented the augmented observer's automata in the BSN [link to the code!](https://github.com/lesunb/ais_bsn/) representing four properties that must be satisfied continuously to fulfill the system goals:
 
-- G4: *Between the sensor’s battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually process it.*
-- G2: *Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred then in response the body hub will eventually PERSIST the data.*
-- G3: *Between the sensor being READY and having SENT data, in response to COLLECTING data the sensor will assure that DATAINRANGE is reached.*
+- G4: *Between the sensor's battery being ON and OFF, in response to the sensor collecting data, the body hub will eventually process it.*
+- G2: *Between the sensor becoming AVAILABLE and becoming UNAVAILABLE, if sensor COLLECTING data has occurred, then in response, the body hub will eventually PERSIST the data.*
+- G3: *Between the sensor being READY and having SENT data, in response to COLLECTING data, the sensor will assure that DATAINRANGE is reached.*
 - T2.2: *Between the bodyhub's battery being ON and OFF, in response to the bodyhub PROCESSING data, the body hub will eventually DETECT a new patient health status.*
 
 ̣_The properties IDs are defined w.r.t the goals/tasks from the goal model_
 
-With the designed four observers to monitor each property, we have monitored three sensors (ECG, Oximeter, and Thermometer) and the Body Hub, which aggregates the sensors' data. Properties G2, G3 and G4 are specific to the sensor's data. The systems will then have nine runtime monitors (three properties monitors for each sensor) plus one more monitor for T2.2. Totaling in 10 runtime monitors.
+With the designed four observers to monitor each property, we have monitored three sensors (ECG, Oximeter, and Thermometer) and the Body Hub, which aggregates the sensors' data. Properties G2, G3, and G4 are specific to the sensor's data. The systems will then have nine runtime monitors (three properties monitors for each sensor) plus one more monitor for T2.2. They are totaling ten runtime monitors.
 
 ### Experimental Setup
 
 ̣_Describe here the experiments. Present the tools used, computer specifications, how the bsn was configured (first what is common between scenarios then how the bsn is configured for each of the scenarios)_
 
-̣_Describe how to obtain the results as they will be shown in the next section_
+These experiments aim to evaluate the performance and efficiency of a set of runtime monitors used to analyze the BSN. The performance test will help us understand the impact of having runtime monitors running alongside the BSN. On the other hand, the efficiency test will show how worthy the implementation is in catching systems faults.
 
 For performance, we will check how much CPU and Memory the runtime monitors use in several configurations. In comparison, for efficiency, we will show how and when the monitors catch faults that will not be seen by the user without them.
+
+We used some tools to help us to run the test. They are:
+- (ROS)[https://www.ros.org/] is the framework where the BSN is coded which we use to data exchange between processes.
+- (Stacer)[https://github.com/oguzhaninan/Stacer] to capture CPU and memory consuption.
+
+̣_Describe how to obtain the results as they will be shown in the next section_
+
+To run our experiments, first you have to setup your environment installing ROS and downloading the source code as described in our ReadMe. We have several scripts to run each designed test, so follow the instructions in the later section. 
 
 ̣_This is not good. Please write an appropriate introduction to this section._
 
