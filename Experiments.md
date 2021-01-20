@@ -27,11 +27,10 @@ Experiment 2
 
 Our goal for efficiency measurement is to stress the system with the noise injection layer and show that it would fail to achieve its goal without the runtime monitors. However, the user would not notice it without a thorough analysis of the system outputs (information usually printed in the terminal, such as emergency detected and others). For this scenario, we must collect the system's outputs. To achieve this goal, we produce logs from both BSN and the property analyzer. 
 
-To verify if the properties are being properly monitored, we execute two possible configurations:
-1) We execute the BSN and collect its outputs in a log.
-2) We execute the BSN with its property analyzers for 30 seconds. We use a noise injector to inject mild damage (squared curve with 30% amplitude) on all executing sensors and the bodyhub for 30 seconds more.
+To verify if the properties are being properly monitored, the following configuration:
+1) We execute the BSN with its property analyzers for 1 minute. We use a noise injector to inject mild damage (squared curve with 30% amplitude) on all executing sensors and the bodyhub.
 
-We then use the logs produced from both configurations to produce a graph of events in time. Differences in these graphs should be sufficient to show that one would not perceive a failure without the property analyzer in that instant.
+We then use the logs produced from the execution of both the BSN with and without the analyzers to compute the mean time to failure (MTTF) from both sources. This value will be compared and should be able to tell if the analyzers are getting more system failures than the sensors by themselves.
 
 ### Results
 
@@ -50,8 +49,21 @@ Experiment 1
 | P3       |  33.71±7.93   | 2.68±0.12  |
 | P4       |  11.26±2.66   | 0.88±0.09  |
 
-The table above show the Mem and CPU individual consumption of each property analyzer. The data is shown as _Mean ± Standard Deviaion_.
+The table above shows the Mem and CPU individual consumption of each property analyzer. The data is shown as _Mean ± Standard Deviaion_.
 
+Experiment 2
+
+For experiment 2, using the logs currently available in this repository, for properties P1 and P2, we were able to compute the following values:
+
+2.1) Average value of MTTF values computed using only sensor logs: 6.12806 ± 3.73185
+
+2.2) Average value of MTTF values computed using only analyzer logs: 3.10473 ± 1.55901
+
+2.3) Average value of MTTF values computed by subtracting 2.2 from 2.1: 3.02333 ± 2.65281
+
+Monitoring properties P3 and P4 do not result in more errors, because the system already disposes of its wrongly collected data. Because of this, only data resulting from monitoring properties P1 and P2 are used in the above average values.
+
+As the values resulting from 2.2 are smaller than the values resulting from 2.1, we can conclude that the analyzers are indeed detecting more scenarios considered to be system failures, as expected.
 
 ### How to reproduce our results?
 
@@ -62,10 +74,5 @@ To execute these scripts, go to the base folder of this experiment and run: ``` 
 Example (for property 1):
 ``` bash exp2_p1.sh```
 
-The base folder for the log files should be available on src/diagnostics/logs/
-
-The logs from the execution of step 2.1 will be available in sensors/noiseless and centralhub/noiseless
-
-The logs from the execution of step 2.2 will be available in sensors/ centralhub/ and observer/
-
+The base folder for the log files should be available on src/diagnostics/logs/sensors and src/diagnostics/logs/observer
 
