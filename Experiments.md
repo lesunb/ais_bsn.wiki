@@ -59,7 +59,7 @@ For experiment 2, using the logs currently available in this repository, for pro
 
 2.2) Average value of MTTF values computed using only analyzer logs: 3.10473 ± 1.55901
 
-2.3) Average value of MTTF values computed by subtracting 2.2 from 2.1: 3.02333 ± 2.65281
+2.3) Average value of the difference in MTTF values: 3.02333 ± 2.65281
 
 Monitoring properties P3 and P4 do not result in more errors, because the system already disposes of its wrongly collected data. Because of this, only data resulting from monitoring properties P1 and P2 are used in the above average values.
 
