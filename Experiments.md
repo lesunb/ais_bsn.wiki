@@ -61,8 +61,6 @@ For experiment 2, using the logs currently available in this repository, for pro
 
 2.3) Average value of the difference in MTTF values: 3.02333 ± 2.65281
 
-Monitoring properties P3 and P4 do not result in more errors, because the system already disposes of its wrongly collected data. Because of this, only data resulting from monitoring properties P1 and P2 are used in the above average values.
-
 As the values resulting from 2.2 are smaller than the values resulting from 2.1, we can conclude that the analyzers are indeed detecting more scenarios considered to be system failures, as expected.
 
 ### How to reproduce our results?
