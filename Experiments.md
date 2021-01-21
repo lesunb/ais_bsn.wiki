@@ -55,9 +55,9 @@ Experiment 2
 
 For experiment 2, using the logs currently available in this repository, for properties P1 and P2, we were able to compute the following values:
 
-2.1) Average value of MTTF values computed using only sensor logs: 6.12806 ± 3.73185
+2.1) Average value of MTTF values computed using without the monitors: 6.12806 ± 3.73185
 
-2.2) Average value of MTTF values computed using only analyzer logs: 3.10473 ± 1.55901
+2.2) Average value of MTTF values computed using with the monitors: 3.10473 ± 1.55901
 
 2.3) Average value of the difference in MTTF values: 3.02333 ± 2.65281
 
