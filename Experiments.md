@@ -53,7 +53,7 @@ The table above shows the Mem and CPU individual consumption of each property an
 
 Experiment 2
 
-For experiment 2, using the logs currently available in this repository, for properties P1 and P2, we were able to compute the following values:
+For experiment 2, using the logs currently available in this repository we were able to compute the following values:
 
 2.1) Average value of MTTF values computed using without the monitors: 6.12806 ± 3.73185
 
