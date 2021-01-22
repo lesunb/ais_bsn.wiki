@@ -70,30 +70,29 @@ For properties P1 to P3, we used the results from the oximeter and its monitor i
 
 1) For property P1:
 
-1.1) Difference between monitor-detected errors and sensor-detected errors: 18
+  - 1.1) Difference between monitor-detected errors and sensor-detected errors: 18
 
-1.2) 1.1 divided by the number of executions: 0.15
-
+  - 1.2) 1.1 divided by the number of executions: 0.15
 
 2) For property P2:
 
-2.1) Difference between monitor-detected errors and sensor-detected errors: 18
+  - 2.1) Difference between monitor-detected errors and sensor-detected errors: 18
 
-2.2) 2.1 divided by the number of executions: 0.15
+  - 2.2) 2.1 divided by the number of executions: 0.15
 
 3) For property P3:
 
-3.1) Difference between monitor-detected errors and sensor-detected errors: 50
+  - 3.1) Difference between monitor-detected errors and sensor-detected errors: 50
 
-3.2) 3.1 divided by the number of executions: 0.4425
+  - 3.2) 3.1 divided by the number of executions: 0.4425
 
 (For P3, we consider the number of sensor-detected errors to be 0, as the system in the scenario described do not detect faults in the measurement of collected data, but still propagate it to other modules. The result of this propagation will be a system failure, as the bodyhub may not be able to properly achieve its goals).
 
 4) For property P4:
 
-4.1) Difference between monitor-detected errors and bodyhub-detected errors: 4
+  - 4.1) Difference between monitor-detected errors and bodyhub-detected errors: 4
 
-4.2) 4.1 divided by the number of executions: 0.078
+  - 4.2) 4.1 divided by the number of executions: 0.078
 
 (Note that the bodyhub, unlike the sensor, is not able to detect its own failures, resulting in an outside monitor being crucial to detect if the module is functioning as expected).
 
