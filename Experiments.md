@@ -66,15 +66,39 @@ The table above shows the Mem and CPU individual consumption of each property an
 
 Experiment 2
 
-For experiment 2, using the logs currently available in this repository we were able to compute the following values:
+For properties P1 to P3, we used the results from the oximeter and its monitor in order to compute the values such as the errors. We were able to produce the following results:
 
-2.1) Average value of MTTF values computed using without the monitors: 6.12806 ± 3.73185
+1) For property P1:
 
-2.2) Average value of MTTF values computed using with the monitors: 3.10473 ± 1.55901
+1.1) Difference between monitor-detected errors and sensor-detected errors: 18
 
-2.3) Average value of the difference in MTTF values: 3.02333 ± 2.65281
+1.2) 1.1 divided by the number of executions: 0.15
 
-As the values resulting from 2.2 are smaller than the values resulting from 2.1, we can conclude that the analyzers are indeed detecting more scenarios considered to be system failures, as expected.
+
+2) For property P2:
+
+2.1) Difference between monitor-detected errors and sensor-detected errors: 18
+
+2.2) 2.1 divided by the number of executions: 0.15
+
+3) For property P3:
+
+3.1) Difference between monitor-detected errors and sensor-detected errors: 50
+
+3.2) 3.1 divided by the number of executions: 0.4425
+
+(For P3, we consider the number of sensor-detected errors to be 0, as the system in the scenario described do not detect faults in the measurement of collected data, but still propagate it to other modules. The result of this propagation will be a system failure, as the bodyhub may not be able to properly achieve its goals).
+
+4) For property P4:
+
+4.1) Difference between monitor-detected errors and bodyhub-detected errors: 4
+
+4.2) 4.1 divided by the number of executions: 0.078
+
+(Note that the bodyhub, unlike the sensor, is not able to detect its own failures, resulting in an outside monitor being crucial to detect if the module is functioning as expected).
+
+With these results, we can determine that these runtime monitors are indeed being useful in the detection of system failures. For properties P1 and P2, the increase in errors detected was 15%. For property P3, the increase was 44.25%. For property P4, the increase was 7.85%.
+
 
 ### How to reproduce our results?
 
