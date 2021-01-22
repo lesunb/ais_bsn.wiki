@@ -27,10 +27,23 @@ Experiment 2
 
 Our goal for efficiency measurement is to stress the system with the noise injection layer and show that it would fail to achieve its goal without the runtime monitors. However, the user would not notice it without a thorough analysis of the system outputs (information usually printed in the terminal, such as emergency detected and others). For this scenario, we must collect the system's outputs. To achieve this goal, we produce logs from both BSN and the property analyzer. 
 
-To verify if the properties are being properly monitored, the following configuration:
-1) We execute the BSN with its property analyzers for 1 minute. We use a noise injector to inject mild damage (squared curve with 30% amplitude) on all executing sensors and the bodyhub.
+In order to test the implementation, we propose two questions:
+ 
+- Are the monitors detecting the errors we want to detect?
 
-We then use the logs produced from the execution of both the BSN with and without the analyzers to compute the mean time to failure (MTTF) from both sources. This value will be compared and should be able to tell if the analyzers are getting more system failures than the sensors by themselves.
+- By how much the monitors are helping the system errors to be detected? 
+
+We consider different scenarios since the BSN already has some protections in terms of data collection and battery usage. The following list contains the scenarios for each property:
+
+1) For properties P1 and P2, we execute the BSN along with the monitors for each property and use a noise injector to inject mild damage into the sensor (square curve with an amplitude of 0.3, frequency of 0.25 Hz) for 5 minutes. In order for the monitors to detect the errors, we use the already implemented sensors from the BSN. These sensors are able to detect data out of range and then proceed to collect again, without sending the wrong value.
+
+2) For property P3, we execute the BSN, along with the monitor for property P3 and the noise injector with the same specification as 1 for 5 minutes. Note that, if the sensors being executed remained the same as in the first two properties, we wouldn't be able to test the monitor, because all out-of-range data would be discarded before being sent by the sensor. In order to change that, we configure the sensors to send the wrongly collected data anyway. This can be seen as a simulation of sensors that don't have such a feature being used in the BSN since the data verification part of the sensor can vary from manufacturer to manufacturer.
+
+3) For property P4, we execute the BSN, along with the monitor for property P4 for 5 minutes. Since the apply_noise method is not yet implemented, in order to test the monitor properly, we modify the value of the bodyhub's battery consumption so that the bodyhub can now turn off between the stages of processing the data and detecting the user's health status. This can be seen as a scenario in which the battery is degraded to the point of losing more power than usual.
+
+For each of these properties, we collect log files in order to determine if the monitors are being useful in detecting errors that are present in the system, however, were not detected before. In order to calculate the usefulness of the monitors, we collect the number of errors collected by each monitor, as well as the number of errors collected by the sensors or bodyhub without the help of external modules and divide it for the number of executions (e.g. for P1: times that the data was collected and processed). We then subtract both values and compare them in order to get how much are the monitors helping with the error detection.
+
+Note that the use of the term "errors" in the description is loosely used, and the meaning will be better explored in the results.
 
 ### Results
 
